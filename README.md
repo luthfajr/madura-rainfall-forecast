@@ -10,14 +10,16 @@ persistence clearly and climatology modestly, but it is 20–120× higher than t
 0.13–1.51 mm. Neither GSTARX nor the hybrid clearly beats a per-site transfer function with ARMA
 errors, and no model foresees the two December 2023 storms.
 
-**Full report:** [`reports/madura_rainfall_report.pdf`](reports/madura_rainfall_report.pdf) (13 pages: data, methods with equations, results, a side-by-side comparison with the paper, and a discussion of its numbers). Indonesian version: [`reports/madura_rainfall_report_id.pdf`](reports/madura_rainfall_report_id.pdf).
+**Full report:** [`reports/madura_rainfall_report.pdf`](reports/madura_rainfall_report.pdf) (15 pages: data, methods with equations, results, a side-by-side comparison with the paper's numbers and figures, and a discussion of its results). Indonesian version: [`reports/madura_rainfall_report_id.pdf`](reports/madura_rainfall_report_id.pdf).
 
 ## Credit
 Method and setting from Savira, Permata, Alifah, Setiawan & Putra (2025), "Rainfall Forecasting using
 Spatio-Temporal and Neural Network. Study Case: Meteorological Data of Madura Island", *CAUCHY*
 10(2), 790–804, https://doi.org/10.18860/cauchy.v10i2.35091 (CC BY-SA 4.0). Their code is not
 public, so the method is re-implemented from the paper's description, and small differences from the
-original are possible.
+original are possible. The three images in `data/paper_figures/` are the paper's Figures 4, 6 and 8, extracted
+from its PDF; they and the values read from them (`reports/paper_digitised.csv`) are shared under the
+same CC BY-SA 4.0 licence.
 
 ## Data
 - **Source:** NASA POWER daily point API (MERRA-2 based, ½° × ⅝° grid), downloaded 27 Dec 2026, at the paper's Table 1 coordinates.
@@ -100,9 +102,12 @@ Full scores: [`reports/results.csv`](reports/results.csv).
 - **Our three models are close to each other.** TF + ARMA, GSTARX and the hybrid are within 0.2 mm RMSE of each other at every site on the test window. All beat persistence clearly and climatology modestly. Neither the spatial stage (GSTARX) nor the neural network clearly beats a per-site TF with ARMA errors: GSTARX is 0.16 mm better at Bangkalan, and TF + ARMA is best at the other three sites.
 - **Rankings flip between seasons.** On validation the plain TF beats TF + ARMA at Bangkalan (7.02 vs 7.41 mm), while on test TF + ARMA wins (33.59 vs 34.25 mm). With 92 days per window, gaps of a few tenths of a mm are not stable, so no single "best" model can be named from them.
 - **Two storm days dominate RMSE.** 1 and 4 Dec 2023 (216.1 and 249.5 mm at Bangkalan) make up 92–97% of the squared error at Bangkalan for every model except persistence. Without those two days, GSTARX's Bangkalan RMSE falls from 33.43 to 5.76 mm (climatology 8.58 mm): the models add skill on ordinary days but cannot foresee the storms one day ahead.
-- **Our forecasts lag the storms.** They peak on 2 and 5 Dec, the day after the storms (figure below). The paper's Figure 6 shows forecasts on top of the storms on the same day.
+- **Our forecasts lag the storms.** They peak on 2 and 5 Dec at all four sites, the day after the storms (figure below). The paper's Figure 6 shows forecasts on top of the storms on the same day.
+- **The paper's forecasts, read from its figures, sit on the storms.** Notebook 05 reads approximate daily values from the paper's Figures 6 and 8 by image processing. These are estimates from the images; the authors did not publish the numbers. Their RMSE against the observed rain is within about 0.05 mm of the paper's Tables 6 and 7 at every site. At Bangkalan they give 216 and 250 mm on 1 and 4 Dec (actual 216.1 and 249.5 mm), where our GSTARX gives 8.8 and 11.0 mm (figure below). The paper's stage-1 forecasts, read from its Figure 4, still lag the storms like ours (77.1 mm on 2 Dec, ours 83.7 mm; RMSE within 0.05 mm of its Table 4), so the lag disappears only at stage 2.
 
 ![One-day-ahead forecasts react the day after a storm](reports/figures/07_gstarx_vs_actual.png)
+
+![GSTARX: our forecasts next to the paper's Figure 6 (estimated values)](reports/figures/11_vs_paper_gstarx.png)
 
 ## Notes on the original paper
 These observations come from re-implementing the paper. Where a cause is suggested, it remains a hypothesis, because the authors' code is not available.
@@ -113,7 +118,7 @@ These observations come from re-implementing the paper. Where a cause is suggest
    - The paper's GSTARX errors (0.13–1.51 mm) are under 5% of the test window's standard deviation (17.9–34.8 mm), and 20–120× below our GSTARX.
    - Even a deliberately leaky version of our GSTARX, given *same-day* neighbour residuals, only brings the error down to 17.25 / 2.47 / 5.07 / 4.58 mm, still 10–36× above the paper.
    - A possible cause is test-day information entering the residual forecast, for example a residual computed from the day's actual rain.
-3. **No forecast lag.** In the paper's Figure 6 the forecasts hit the 1 and 4 Dec storms on the same day, which a forecast made from the previous day's data cannot do.
+3. **No forecast lag.** In the paper's Figure 6 the forecasts hit the 1 and 4 Dec storms on the same day, which a forecast made from the previous day's data cannot do. Values read from that figure (notebook 05, estimates) put the Bangkalan forecasts at about 216 and 250 mm on those days, while the paper's own stage-1 forecasts in its Figure 4 peak the day after.
 4. **Pamekasan = Sumenep.** The two sites are 55 km apart but in the same MERRA-2 grid cell, so the "four-location" model has three distinct series. Sumenep gives its largest weight (0.50) to Pamekasan, an exact copy of itself, and has the paper's lowest GSTARX RMSE (0.127). That would fit a model that sees same-day information.
 5. **Table 2 distances don't match Table 1 coordinates.** Distances between pairs without Sumenep agree within 0.8 km, but the three pairs with Sumenep are 6–10 km shorter in Table 2 than the coordinates give. The paper's W follows correctly from Table 2. Using it instead of ours changes our results by at most 0.003 mm, so the mismatch is a consistency error with no effect on the low errors.
 6. **Same-day weather inputs.** Table 3 has b = 0 (same-day input) for four inputs: Sampang T2M, Pamekasan T2M, Sumenep RH2M and Sumenep T2M. Today's weather is not known when forecasting today's rain. In our test the effect is small (for example Sampang validation RMSE 7.10 → 6.42 mm), and in a real forecast those values are not yet available.
@@ -154,7 +159,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Then run the notebooks in order with **Kernel → Restart & Run All**: `01` → `02` → `03` → `04`. Notebooks 03 and 04 read the forecasts saved by the earlier ones in `reports/preds/`. The data is already in `data/raw/`; notebook 01 downloads it only if a file is missing. No GPU is needed; the slowest step (the ARMA order search in 02) takes about 1.5 minutes. On other systems or package versions, the TF + ARMA scores can differ by a few hundredths of a mm (numerical optimiser); all other scores are reproduced exactly.
+Then run the notebooks in order with **Kernel → Restart & Run All**: `01` → `02` → `03` → `04` → `05`. Notebooks 03–05 read the forecasts saved by the earlier ones in `reports/preds/`. The data is already in `data/raw/`; notebook 01 downloads it only if a file is missing. No GPU is needed; the slowest step (the ARMA order search in 02) takes about 1.5 minutes. On other systems or package versions, the TF + ARMA scores can differ by a few hundredths of a mm (numerical optimiser); all other scores are reproduced exactly.
 
 ## Repository structure
 ```
@@ -162,20 +167,25 @@ madura-rainfall-forecast/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── data/raw/                     # 4 CSVs from NASA POWER
+├── data/
+│   ├── raw/                      # 4 CSVs from NASA POWER
+│   └── paper_figures/            # the paper's Figures 4, 6 and 8 (CC BY-SA 4.0)
 ├── notebooks/
 │   ├── 01_data_eda.ipynb         # data download, EDA, weather inputs
 │   ├── 02_baselines_tf.ipynb     # persistence, climatology, TF, TF + ARMA
 │   ├── 03_gstarx.ipynb           # spatial weights, GSTARX(1;1), leakage demo
-│   └── 04_hybrid_comparison.ipynb  # hybrid FFNN, final comparison, figures
+│   ├── 04_hybrid_comparison.ipynb  # hybrid FFNN, final comparison, figures
+│   └── 05_comparison_paper_figures.ipynb  # values read from the paper's figures, side-by-side plots
 ├── src/
 │   ├── data.py                   # download_power()
 │   ├── utils.py                  # settings, features, metrics, weights, I/O, plot style
-│   └── models.py                 # TF, GSTARX, hybrid FFNN
+│   ├── models.py                 # TF, GSTARX, hybrid FFNN
+│   └── digitise.py               # reads daily values from the paper's figures
 └── reports/
-    ├── figures/                  # 01–09 PNGs
+    ├── figures/                  # 01–13 PNGs
     ├── preds/                    # forecasts per model (CSV)
     ├── results.csv               # validation and test scores
+    ├── paper_digitised.csv       # paper's forecasts read from its figures (estimates)
     ├── madura_rainfall_report.pdf     # written report (English)
     └── madura_rainfall_report_id.pdf  # written report (Indonesian)
 ```
