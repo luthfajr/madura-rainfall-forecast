@@ -10,7 +10,7 @@ persistence clearly and climatology modestly, but it is 20–120× higher than t
 0.13–1.51 mm. Neither GSTARX nor the hybrid clearly beats a per-site transfer function with ARMA
 errors, and no model foresees the two December 2023 storms.
 
-**Full report:** [`reports/madura_rainfall_report.pdf`](reports/madura_rainfall_report.pdf) (12 pages: data, methods with equations, results, and a discussion of the paper's numbers).
+**Full report:** [`reports/madura_rainfall_report.pdf`](reports/madura_rainfall_report.pdf) (13 pages: data, methods with equations, results, a side-by-side comparison with the paper, and a discussion of its numbers). Indonesian version: [`reports/madura_rainfall_report_id.pdf`](reports/madura_rainfall_report_id.pdf).
 
 ## Credit
 Method and setting from Savira, Permata, Alifah, Setiawan & Putra (2025), "Rainfall Forecasting using
@@ -176,7 +176,8 @@ madura-rainfall-forecast/
     ├── figures/                  # 01–09 PNGs
     ├── preds/                    # forecasts per model (CSV)
     ├── results.csv               # validation and test scores
-    └── madura_rainfall_report.pdf  # written report
+    ├── madura_rainfall_report.pdf     # written report (English)
+    └── madura_rainfall_report_id.pdf  # written report (Indonesian)
 ```
 
 ## Acknowledgement
