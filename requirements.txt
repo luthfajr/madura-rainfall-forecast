@@ -1,0 +1,10 @@
+# Tested 26 Dec 2026 with Python 3.13.5 and these versions:
+# pandas 3.1.2, numpy 2.5.5, statsmodels 0.15.0, scikit-learn 1.10.0, matplotlib 3.11.2, requests 2.34.2
+pandas>=2.2
+numpy>=1.26
+statsmodels>=0.14
+scikit-learn>=1.5
+matplotlib>=3.8
+requests>=2.31
+jupyterlab>=4.0
+ipykernel>=6.0
